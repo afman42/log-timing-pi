@@ -1,4 +1,3 @@
-from os import*
-from re import*
-f=listdir('/input')[0]
-open('/output/'+f[:-2]+'out','w').write(str(sum(map(int,findall('took=(\d+)ms',open('/input/'+f).read())))))
+import os,re
+f=os.listdir('/input')[0]
+print(sum(map(int,re.findall('took=(\d+)ms',open('/input/'+f).read()))),file=open('/output/'+f[:-2]+'out','w'))
